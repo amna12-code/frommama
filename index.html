@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>إهداء خاص من فاطمة الشاذلي 📜🌷</title>
+  <!-- خطوط فينتج كلاسيكية من Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Aref+Ruqaa:wght@400;700&display=swap" rel="stylesheet">
+  <!-- مكتبة تأثيرات الزهور المتحركة -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      /* خلفية فينتج دافئة بدرجات البيج والأوراق القديمة */
+      background: #f4ebd9;
+      background-image: radial-gradient(#e2d5c3 1px, transparent 0);
+      background-size: 24px 24px;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+      font-family: 'Amiri', serif;
+    }
+
+    /* تصميم الكرت الفينتج */
+    .card {
+      background: #fffdf9;
+      padding: 45px 35px;
+      border-radius: 12px;
+      /* حدود وزخرفة فينتج كلاسيكية */
+      border: 2px solid #8c6d46;
+      outline: 6px solid #fffdf9;
+      box-shadow: 0 0 0 8px #8c6d46, 0 15px 35px rgba(60, 40, 20, 0.15);
+      text-align: center;
+      max-width: 420px;
+      width: 90%;
+      animation: vintagePopup 0.9s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      position: relative;
+      z-index: 10;
+    }
+
+    /* إطار زخرفي داخلي */
+    .card::before {
+      content: '';
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      right: 10px;
+      bottom: 10px;
+      border: 1px dashed #b89b72;
+      pointer-events: none;
+      border-radius: 6px;
+    }
+
+    @keyframes vintagePopup {
+      0% { transform: scale(0.7); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    h1 {
+      color: #5c3d2e;
+      font-family: 'Aref Ruqaa', serif;
+      font-size: 28px;
+      margin-bottom: 25px;
+      line-height: 1.5;
+      font-weight: 700;
+    }
+
+    p.message {
+      color: #4a3427;
+      font-size: 22px;
+      line-height: 1.7;
+      margin-top: 15px;
+      font-weight: 700;
+    }
+
+    .dedication {
+      margin-top: 25px;
+      font-size: 20px;
+      color: #8c2d19;
+      font-family: 'Aref Ruqaa', serif;
+      font-weight: bold;
+    }
+
+    /* الأزرار بتصميم فينتاج */
+    .buttons {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      margin-top: 25px;
+      min-height: 50px;
+    }
+
+    button {
+      padding: 10px 30px;
+      font-size: 19px;
+      font-family: 'Aref Ruqaa', serif;
+      font-weight: bold;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      z-index: 20;
+    }
+
+    .btn-yes {
+      background-color: #8c2d19;
+      color: #fffdf9;
+      border: 1px solid #5c1c0f;
+      box-shadow: 3px 3px 0px #5c1c0f;
+      position: relative;
+      z-index: 30;
+    }
+
+    .btn-yes:hover {
+      transform: translateY(-2px);
+      box-shadow: 5px 5px 0px #5c1c0f;
+      background-color: #a63721;
+    }
+
+    .btn-no {
+      background-color: #d9c5b2;
+      color: #5c3d2e;
+      border: 1px solid #b89b72;
+      box-shadow: 3px 3px 0px #8c6d46;
+      z-index: 20;
+    }
+
+    /* قسم الرسالة النهائية */
+    #final-message {
+      display: none;
+      animation: fadeIn 0.8s ease-in forwards;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card">
+    <!-- السؤال -->
+    <div id="question-section">
+      <h1>يا ابنائي هل تحبوني ؟ 🌸</h1>
+      <div class="buttons">
+        <button id="yes-btn" class="btn-yes">ايوا 💕</button>
+        <button id="no-btn" class="btn-no">لا 😜</button>
+      </div>
+    </div>
+
+    <!-- الكرت والرسالة النهائية -->
+    <div id="final-message">
+      <p class="message">
+        ادري انكم تحبوني غصب عنكم هههههه
+      </p>
+      <div class="dedication">
+        من فاطمة الشاذلي 🌷
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // 1. تساقط زهور بألوان دافئة وفينتج عند فتح الرابط
+    window.onload = function() {
+      var duration = 3 * 1000;
+      var end = Date.now() + duration;
+
+      (function frame() {
+        confetti({
+          particleCount: 3,
+          angle: 60,
+          spread: 55,
+          origin: { x: 0 },
+          colors: ['#8c2d19', '#d9a05b', '#e6c594', '#b85b37']
+        });
+        confetti({
+          particleCount: 3,
+          angle: 120,
+          spread: 55,
+          origin: { x: 1 },
+          colors: ['#8c2d19', '#d9a05b', '#e6c594', '#b85b37']
+        });
+
+        if (Date.now() < end) {
+          requestAnimationFrame(frame);
+        }
+      })();
+    };
+
+    // عناصر الصفحة
+    const yesBtn = document.getElementById('yes-btn');
+    const noBtn = document.getElementById('no-btn');
+    const questionSection = document.getElementById('question-section');
+    const finalMessage = document.getElementById('final-message');
+
+    // 2. هروب زر "لا" عند الاقتراب أو اللمس
+    function moveButton() {
+      const x = Math.random() * (window.innerWidth - noBtn.clientWidth - 50);
+      const y = Math.random() * (window.innerHeight - noBtn.clientHeight - 50);
+      noBtn.style.position = 'fixed';
+      noBtn.style.left = x + 'px';
+      noBtn.style.top = y + 'px';
+    }
+
+    noBtn.addEventListener('mouseover', moveButton);
+    noBtn.addEventListener('touchstart', moveButton);
+    noBtn.addEventListener('click', moveButton);
+
+    // 3. عند الضغط على "ايوا"
+    yesBtn.addEventListener('click', function() {
+      questionSection.style.display = 'none';
+      noBtn.style.display = 'none'; // إخفاء زر لا تماماً عند فتح الرسالة
+      finalMessage.style.display = 'block';
+
+      // احتفال بالزهور بلمسة كلاسيكية
+      confetti({
+        particleCount: 160,
+        spread: 80,
+        origin: { y: 0.6 },
+        colors: ['#8c2d19', '#d9a05b', '#e6c594', '#b85b37', '#ffb3c6']
+      });
+    });
+  </script>
+
+</body>
+</html>
